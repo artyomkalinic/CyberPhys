@@ -1,0 +1,18 @@
+services:
+  llm-service:
+    build: .
+    container_name: nlp
+
+    ports:
+      - "8000:8000"
+      - "11434:11434"
+
+    env_file:
+      - .env
+      
+    volumes:
+      - ollama_data:/root/.ollama
+
+    restart: unless-stopped
+volumes:
+  ollama_data:
